@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>WorkSphere — Find Every Opportunity</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@400;500;700;800&family=Satoshi:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#06080f;
+  --bg2:#090c15;
+  --panel:#0d1220;
+  --panel2:#111827;
+  --glass:rgba(255,255,255,.03);
+  --border:rgba(255,255,255,.07);
+  --border2:rgba(255,255,255,.12);
+  --text:#e2e8f8;
+  --sub:#8899bb;
+  --mute:#4a5a78;
+  --white:#f8faff;
+
+  --blue:#4f8fff;
+  --blue2:#6ba3ff;
+  --cyan:#00d4ff;
+  --violet:#8b5cf6;
+  --green:#10b981;
+  --amber:#f59e0b;
+  --rose:#f43f5e;
+  --lime:#84cc16;
+
+  --fh:'Outfit',sans-serif;
+  --fb:'Plus Jakarta Sans',sans-serif;
+  --r:14px;
+}
+
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--fb);overflow-x:hidden;min-height:100vh;cursor:default}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--blue);border-radius:4px}
+
+/* ══════════════ NAV ══════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:300;
+  height:62px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5vw;
+  background:rgba(6,8,15,.8);
+  backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);
+  transition:background .3s;
+}
+.brand{display:flex;align-items:center;gap:.55rem;text-decoration:none}
+.brand-icon{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:flex;align-items:center;justify-content:center;font-size:1rem}
+.brand-name{font-family:var(--fh);font-weight:800;font-size:1.2rem;color:var(--white);letter-spacing:-.3px}
+.brand-name sup{font-size:.5rem;color:var(--cyan);font-weight:700;vertical-align:super;letter-spacing:.5px}
+
+nav ul{display:flex;gap:2rem;list-style:none}
+nav ul li a{color:var(--sub);font-size:.83rem;font-weight:500;text-decoration:none;transition:color .2s}
+nav ul li a:hover{color:var(--white)}
+.nav-r{display:flex;gap:.6rem;align-items:center}
+
+/* Nav auth states */
+.nbtn{background:transparent;border:1px solid var(--border2);color:var(--text);padding:.38rem 1.1rem;border-radius:8px;font-size:.8rem;cursor:pointer;font-family:var(--fb);transition:all .2s}
+.nbtn:hover{border-color:var(--blue);color:var(--blue)}
+.nbtn-p{background:linear-gradient(135deg,var(--blue),var(--cyan));border:none;color:#fff;padding:.4rem 1.3rem;border-radius:8px;font-size:.82rem;font-weight:700;cursor:pointer;font-family:var(--fh);transition:all .2s;letter-spacing:.2px}
+.nbtn-p:hover{opacity:.88;transform:translateY(-1px)}
+
+/* User avatar in nav (shown when logged in) */
+.nav-user{display:none;align-items:center;gap:.65rem}
+.nav-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--violet));display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:800;color:#fff;cursor:pointer;border:2px solid rgba(79,143,255,.3);transition:border-color .2s}
+.nav-avatar:hover{border-color:var(--blue)}
+.nav-user-name{font-size:.82rem;font-weight:600;color:var(--text)}
+.nav-logout{background:transparent;border:1px solid var(--border);color:var(--mute);padding:.3rem .8rem;border-radius:7px;font-size:.75rem;cursor:pointer;font-family:var(--fb);transition:all .2s}
+.nav-logout:hover{border-color:var(--rose);color:var(--rose)}
+
+/* ══════════════ HERO ══════════════ */
+.hero{
+  position:relative;overflow:hidden;
+  min-height:100vh;
+  display:flex;align-items:center;
+  padding:80px 5vw 60px;
+}
+.hero-noise{position:absolute;inset:0;opacity:.03;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px}
+.hero-mesh{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 60% 40%,rgba(79,143,255,.08) 0%,transparent 60%),radial-gradient(ellipse 50% 50% at 20% 80%,rgba(139,92,246,.06) 0%,transparent 55%),radial-gradient(ellipse 40% 40% at 80% 10%,rgba(0,212,255,.05) 0%,transparent 50%)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(79,143,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(79,143,255,.04) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 30%,transparent 100%)}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none}
+.orb1{width:500px;height:500px;background:rgba(79,143,255,.12);top:-100px;right:-100px;animation:drift 8s ease-in-out infinite}
+.orb2{width:350px;height:350px;background:rgba(139,92,246,.09);bottom:-50px;left:-50px;animation:drift 10s ease-in-out infinite reverse}
+.orb3{width:250px;height:250px;background:rgba(0,212,255,.07);top:40%;left:40%;animation:drift 12s ease-in-out infinite 2s}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(20px,-30px)}}
+
+.hero-inner{position:relative;z-index:1;max-width:1200px;width:100%}
+.hero-pre{display:inline-flex;align-items:center;gap:.5rem;background:rgba(79,143,255,.08);border:1px solid rgba(79,143,255,.2);color:var(--blue2);font-size:.73rem;font-weight:600;padding:.28rem .9rem;border-radius:40px;margin-bottom:1.4rem;letter-spacing:.4px;text-transform:uppercase}
+.hero-pre .dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+
+h1{font-family:var(--fh);font-size:clamp(2.8rem,6.5vw,5.2rem);font-weight:900;line-height:1.02;letter-spacing:-2px;color:var(--white);margin-bottom:1.4rem}
+h1 .g1{background:linear-gradient(135deg,var(--blue),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+h1 .g2{background:linear-gradient(135deg,var(--violet),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-desc{color:var(--sub);font-size:1.05rem;line-height:1.75;max-width:540px;margin-bottom:2.2rem;font-weight:400}
+
+.search-mega{background:rgba(255,255,255,.04);border:1px solid var(--border2);border-radius:18px;padding:1.2rem;display:flex;flex-wrap:wrap;gap:.7rem;backdrop-filter:blur(10px);max-width:780px;margin-bottom:2rem}
+.si{flex:1;min-width:160px;display:flex;align-items:center;gap:.55rem;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:.65rem .9rem;transition:border-color .2s}
+.si:focus-within{border-color:var(--blue)}
+.si .icon{font-size:.9rem;opacity:.5;flex-shrink:0}
+.si input,.si select{background:transparent;border:none;color:var(--text);font-family:var(--fb);font-size:.86rem;outline:none;width:100%}
+.si input::placeholder{color:var(--mute)}
+.si select option{background:var(--panel2)}
+.sbtn{background:linear-gradient(135deg,var(--blue),var(--cyan));border:none;color:#fff;padding:.7rem 1.8rem;border-radius:10px;font-family:var(--fh);font-weight:800;font-size:.9rem;cursor:pointer;white-space:nowrap;transition:all .2s;letter-spacing:.2px}
+.sbtn:hover{opacity:.88;transform:translateY(-1px)}
+
+.trust{display:flex;flex-wrap:wrap;gap:1.5rem 2.5rem;align-items:center}
+.trust-stat{display:flex;flex-direction:column}
+.trust-stat strong{font-family:var(--fh);font-size:1.5rem;font-weight:900;color:var(--white);line-height:1}
+.trust-stat span{font-size:.7rem;color:var(--mute);margin-top:.2rem;text-transform:uppercase;letter-spacing:.4px}
+.trust-div{width:1px;height:32px;background:var(--border2)}
+
+.logos-bar{padding:28px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden;position:relative}
+.logos-bar::before,.logos-bar::after{content:'';position:absolute;top:0;bottom:0;width:120px;z-index:2}
+.logos-bar::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
+.logos-bar::after{right:0;background:linear-gradient(-90deg,var(--bg),transparent)}
+.logos-track{display:flex;gap:3.5rem;animation:scroll 28s linear infinite;white-space:nowrap;align-items:center}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.logo-pill{display:inline-flex;align-items:center;gap:.55rem;background:var(--panel);border:1px solid var(--border);padding:.45rem 1.1rem;border-radius:8px;font-size:.82rem;font-weight:600;color:var(--sub);white-space:nowrap;flex-shrink:0}
+.logo-pill .lp-icon{font-size:1.1rem}
+
+.page{padding:60px 5vw;max-width:1400px;margin:0 auto}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:1.8rem;flex-wrap:wrap;gap:.8rem}
+.sh-left h2{font-family:var(--fh);font-size:1.7rem;font-weight:800;color:var(--white);letter-spacing:-.4px;line-height:1.1}
+.sh-left p{color:var(--sub);font-size:.85rem;margin-top:.3rem}
+.sh a{color:var(--blue2);font-size:.82rem;font-weight:600;text-decoration:none;white-space:nowrap}
+.sh a:hover{text-decoration:underline}
+
+.cat-scroll{display:flex;gap:.55rem;overflow-x:auto;padding-bottom:.5rem;margin-bottom:1.8rem;scrollbar-width:none}
+.cat-scroll::-webkit-scrollbar{display:none}
+.cpill{display:flex;align-items:center;gap:.4rem;background:var(--panel);border:1px solid var(--border);color:var(--sub);padding:.42rem 1rem;border-radius:40px;font-size:.78rem;font-weight:600;cursor:pointer;white-space:nowrap;transition:all .2s;flex-shrink:0}
+.cpill .cico{font-size:.95rem}
+.cpill:hover,.cpill.act{background:linear-gradient(135deg,rgba(79,143,255,.15),rgba(0,212,255,.1));border-color:rgba(79,143,255,.4);color:var(--blue2)}
+
+.filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem;align-items:center}
+.ftag{background:transparent;border:1px solid var(--border);color:var(--sub);padding:.3rem .8rem;border-radius:6px;font-size:.75rem;font-weight:500;cursor:pointer;transition:all .18s;font-family:var(--fb)}
+.ftag:hover,.ftag.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.ftag.gov.on{background:var(--green);border-color:var(--green)}
+.ftag.pvt.on{background:var(--violet);border-color:var(--violet)}
+.fsep{width:1px;height:20px;background:var(--border2);flex-shrink:0}
+
+/* ══════════════ JOB CARDS ══════════════ */
+.jgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(350px,1fr));gap:1.1rem}
+.jcard{background:var(--panel);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:border-color .25s,transform .22s,box-shadow .25s;position:relative;display:flex;flex-direction:column}
+.jcard:hover{border-color:rgba(79,143,255,.35);transform:translateY(-3px);box-shadow:0 20px 50px rgba(0,0,0,.5),0 0 0 1px rgba(79,143,255,.1)}
+.jcard::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:0;opacity:0;transition:opacity .25s}
+.jcard:hover::before{opacity:1}
+.jcard.gov::before{background:linear-gradient(180deg,var(--green),var(--cyan))}
+.jcard.pvt::before{background:linear-gradient(180deg,var(--blue),var(--violet))}
+
+.jc-top{padding:1.2rem 1.3rem .9rem}
+.jc-row1{display:flex;justify-content:space-between;align-items:flex-start;gap:.8rem;margin-bottom:.85rem}
+.jc-logo{width:46px;height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;border:1px solid var(--border)}
+.jc-type-badge{display:flex;align-items:center;gap:.3rem;font-size:.68rem;font-weight:700;padding:.22rem .65rem;border-radius:5px;letter-spacing:.3px;flex-shrink:0}
+.jc-type-badge.gov{background:rgba(16,185,129,.12);color:var(--green)}
+.jc-type-badge.pvt{background:rgba(139,92,246,.12);color:#a78bfa}
+.jc-title{font-family:var(--fh);font-size:.98rem;font-weight:700;color:var(--white);line-height:1.3;margin-bottom:.2rem}
+.jc-company{font-size:.78rem;color:var(--sub);font-weight:500}
+.jc-company b{color:var(--text)}
+.jc-tags{display:flex;flex-wrap:wrap;gap:.38rem;margin-top:.75rem}
+.jtag{font-size:.68rem;padding:.18rem .55rem;border-radius:4px;font-weight:600}
+.jtag-hot{background:rgba(244,63,94,.12);color:#fb7185}
+.jtag-new{background:rgba(16,185,129,.12);color:var(--green)}
+.jtag-rem{background:rgba(0,212,255,.1);color:var(--cyan)}
+.jtag-urg{background:rgba(245,158,11,.12);color:var(--amber)}
+.jtag-feat{background:rgba(79,143,255,.12);color:var(--blue2)}
+.jtag-plain{background:rgba(255,255,255,.05);color:var(--sub)}
+
+.jc-mid{padding:.2rem 1.3rem .9rem;flex:1}
+.igrid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.iitem{display:flex;align-items:flex-start;gap:.38rem}
+.iitem .ii{font-size:.78rem;opacity:.55;flex-shrink:0;margin-top:.12rem}
+.iitem .il{font-size:.68rem;color:var(--mute);display:block;line-height:1;margin-bottom:.1rem}
+.iitem .iv{font-size:.78rem;color:var(--text);font-weight:500;display:block;line-height:1.3}
+
+.salary-row{display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:8px;padding:.6rem .9rem;margin:.2rem 1.3rem .9rem}
+.sal-amount{font-family:var(--fh);font-size:1rem;font-weight:800;color:var(--white)}
+.sal-period{font-size:.68rem;color:var(--mute);margin-top:.1rem}
+.sal-exp{font-size:.72rem;color:var(--sub);text-align:right}
+
+.jc-foot{display:flex;align-items:center;justify-content:space-between;padding:.75rem 1.3rem;border-top:1px solid var(--border);background:rgba(0,0,0,.2)}
+.jc-date{font-size:.7rem;color:var(--mute);display:flex;align-items:center;gap:.3rem}
+.jc-date .dead{color:var(--rose);font-weight:600}
+.jc-btns{display:flex;gap:.4rem}
+.bk{background:transparent;border:1px solid var(--border);color:var(--sub);padding:.32rem .65rem;border-radius:6px;font-size:.75rem;cursor:pointer;transition:all .18s}
+.bk:hover{border-color:var(--amber);color:var(--amber)}
+.ba{background:linear-gradient(135deg,var(--blue),var(--cyan));border:none;color:#fff;padding:.32rem 1rem;border-radius:6px;font-size:.75rem;font-weight:700;cursor:pointer;font-family:var(--fh);transition:all .18s;letter-spacing:.2px}
+.ba:hover{opacity:.85;transform:translateY(-1px)}
+
+/* ══════════════ FEATURED BAND ══════════════ */
+.feat-band{margin:0 0 50px;background:linear-gradient(135deg,rgba(79,143,255,.06),rgba(0,212,255,.04));border:1px solid rgba(79,143,255,.15);border-radius:20px;padding:1.8rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;position:relative;overflow:hidden}
+.feat-band::before{content:'FEATURED';position:absolute;top:1rem;right:1.5rem;font-size:.65rem;font-weight:800;letter-spacing:1px;color:var(--blue);background:rgba(79,143,255,.1);border:1px solid rgba(79,143,255,.25);padding:.2rem .7rem;border-radius:4px}
+.feat-band-glow{position:absolute;right:-80px;top:-80px;width:300px;height:300px;background:radial-gradient(circle,rgba(79,143,255,.12),transparent 70%);pointer-events:none}
+.fb-left{display:flex;gap:1.2rem;align-items:center}
+.fb-logo{width:58px;height:58px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:2rem;border:1px solid var(--border2);background:var(--panel2)}
+.fb-info h3{font-family:var(--fh);font-size:1.2rem;font-weight:800;color:var(--white);margin-bottom:.25rem}
+.fb-info p{color:var(--sub);font-size:.85rem}
+.fb-meta{display:flex;gap:1.5rem;flex-wrap:wrap;margin-top:.6rem}
+.fb-m{display:flex;align-items:center;gap:.35rem;font-size:.78rem;color:var(--sub)}
+.fb-m b{color:var(--text)}
+.fb-right{display:flex;align-items:center;gap:.8rem}
+.fb-sal{text-align:right}
+.fb-sal strong{font-family:var(--fh);font-size:1.4rem;font-weight:900;color:var(--white);display:block}
+.fb-sal span{font-size:.72rem;color:var(--mute)}
+.fb-apply{background:linear-gradient(135deg,var(--blue),var(--cyan));border:none;color:#fff;padding:.75rem 2rem;border-radius:10px;font-family:var(--fh);font-weight:800;font-size:.9rem;cursor:pointer;transition:all .2s}
+.fb-apply:hover{opacity:.85;transform:translateY(-1px)}
+
+.insights{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.9rem;margin-bottom:50px}
+.ins-card{background:var(--panel);border:1px solid var(--border);border-radius:var(--r);padding:1.2rem 1.3rem;display:flex;align-items:center;gap:1rem}
+.ins-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.ins-text strong{font-family:var(--fh);font-size:1.4rem;font-weight:900;color:var(--white);display:block;line-height:1}
+.ins-text span{font-size:.7rem;color:var(--mute);text-transform:uppercase;letter-spacing:.3px;margin-top:.15rem;display:block}
+
+/* ══════════════ JOB MODAL ══════════════ */
+.overlay{display:none;position:fixed;inset:0;z-index:600;background:rgba(3,5,12,.88);backdrop-filter:blur(14px);align-items:center;justify-content:center;padding:1rem}
+.overlay.open{display:flex}
+.modal{background:var(--panel);border:1px solid var(--border2);border-radius:20px;width:100%;max-width:600px;max-height:93vh;overflow-y:auto;animation:popIn .28s cubic-bezier(.34,1.56,.64,1);scrollbar-width:thin}
+@keyframes popIn{from{opacity:0;transform:scale(.9) translateY(20px)}to{opacity:1;transform:none}}
+
+.m-hero{padding:1.8rem 2rem 1.3rem;border-bottom:1px solid var(--border);position:relative}
+.m-close{position:absolute;top:1.4rem;right:1.8rem;background:rgba(255,255,255,.06);border:1px solid var(--border);color:var(--sub);width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1rem;transition:all .2s}
+.m-close:hover{background:rgba(244,63,94,.1);border-color:var(--rose);color:var(--rose)}
+.m-company-row{display:flex;align-items:center;gap:.9rem;margin-bottom:1rem}
+.m-logo{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;border:1px solid var(--border2)}
+.m-co h2{font-family:var(--fh);font-size:1.2rem;font-weight:800;color:var(--white)}
+.m-co p{font-size:.82rem;color:var(--sub);margin-top:.15rem}
+.m-badges{display:flex;flex-wrap:wrap;gap:.4rem}
+
+.m-body{padding:1.5rem 2rem}
+.m-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:1.5rem}
+.mdb{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:.85rem 1rem}
+.mdb .ml{font-size:.67rem;color:var(--mute);text-transform:uppercase;letter-spacing:.4px;margin-bottom:.3rem;display:flex;align-items:center;gap:.3rem}
+.mdb .mv{font-size:.9rem;color:var(--white);font-weight:600}
+
+.m-sec{margin-bottom:1.3rem}
+.m-sec-title{font-size:.72rem;font-weight:700;color:var(--blue2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.7rem;display:flex;align-items:center;gap:.4rem}
+.m-sec-title::after{content:'';flex:1;height:1px;background:var(--border)}
+.m-list{list-style:none;display:flex;flex-direction:column;gap:.45rem}
+.m-list li{display:flex;gap:.55rem;font-size:.84rem;color:var(--sub);line-height:1.55}
+.m-list li::before{content:'◆';color:var(--blue);font-size:.5rem;flex-shrink:0;margin-top:.35rem}
+
+.m-form{background:rgba(79,143,255,.04);border:1px solid rgba(79,143,255,.12);border-radius:12px;padding:1.3rem;margin-top:1.3rem}
+.m-form h4{font-family:var(--fh);font-size:.9rem;font-weight:700;color:var(--white);margin-bottom:1rem;display:flex;align-items:center;gap:.4rem}
+.fg2{margin-bottom:.8rem}
+.fg2 label{display:block;font-size:.72rem;color:var(--sub);margin-bottom:.3rem;font-weight:500}
+.fg2 input,.fg2 select,.fg2 textarea{width:100%;background:var(--panel2);border:1px solid var(--border);color:var(--text);padding:.6rem .9rem;border-radius:8px;font-family:var(--fb);font-size:.84rem;outline:none;transition:border-color .2s}
+.fg2 input:focus,.fg2 select:focus,.fg2 textarea:focus{border-color:var(--blue)}
+.fg2 textarea{resize:vertical;min-height:80px}
+.fg2 input::placeholder,.fg2 textarea::placeholder{color:var(--mute)}
+.fg2 select option{background:var(--panel2)}
+.fg2-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.m-sub-btn{width:100%;background:linear-gradient(135deg,var(--blue),var(--cyan));border:none;color:#fff;padding:.85rem;border-radius:10px;font-family:var(--fh);font-weight:800;font-size:1rem;cursor:pointer;transition:all .2s;margin-top:.6rem;letter-spacing:.2px}
+.m-sub-btn:hover{opacity:.88;transform:translateY(-1px)}
+
+.m-success{display:none;text-align:center;padding:3.5rem 2rem}
+.ms-icon{font-size:4rem;margin-bottom:1rem;display:block;animation:bounceIn .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes bounceIn{from{transform:scale(0)}to{transform:scale(1)}}
+.m-success h3{font-family:var(--fh);font-size:1.5rem;font-weight:800;color:var(--white);margin-bottom:.6rem}
+.m-success p{color:var(--sub);font-size:.88rem;line-height:1.7}
+.m-ref{display:inline-block;background:var(--panel2);border:1px solid rgba(79,143,255,.25);border-radius:8px;padding:.4rem 1.2rem;font-size:.8rem;color:var(--blue2);margin-top:.9rem;font-weight:600;letter-spacing:.3px}
+
+.toast{position:fixed;bottom:2rem;right:2rem;z-index:999;background:var(--panel2);border:1px solid rgba(16,185,129,.3);color:var(--text);padding:.75rem 1.4rem;border-radius:10px;font-size:.85rem;display:none;align-items:center;gap:.5rem;box-shadow:0 12px 40px rgba(0,0,0,.6);animation:slideUp .3s ease}
+.toast.show{display:flex}
+@keyframes slideUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* ══════════════ AUTH MODAL ══════════════ */
+.auth-overlay{display:none;position:fixed;inset:0;z-index:700;background:rgba(3,5,12,.92);backdrop-filter:blur(18px);align-items:center;justify-content:center;padding:1rem}
+.auth-overlay.open{display:flex}
+
+.auth-modal{
+  background:var(--panel);
+  border:1px solid var(--border2);
+  border-radius:24px;
+  width:100%;max-width:460px;
+  overflow:hidden;
+  animation:popIn .3s cubic-bezier(.34,1.56,.64,1);
+  position:relative;
+}
+
+/* Decorative gradient top bar */
+.auth-modal::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan),var(--violet));
+}
+
+.auth-header{
+  padding:2rem 2rem 1.2rem;
+  text-align:center;
+  position:relative;
+}
+.auth-brand{display:flex;align-items:center;justify-content:center;gap:.5rem;margin-bottom:1.5rem}
+.auth-brand-icon{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+.auth-brand-name{font-family:var(--fh);font-weight:800;font-size:1.15rem;color:var(--white)}
+
+/* Tab switcher */
+.auth-tabs{display:flex;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:12px;padding:4px;gap:4px;margin-bottom:1.5rem}
+.auth-tab{flex:1;padding:.5rem;border-radius:9px;border:none;background:transparent;color:var(--sub);font-family:var(--fh);font-size:.85rem;font-weight:600;cursor:pointer;transition:all .22s}
+.auth-tab.active{background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;box-shadow:0 4px 16px rgba(79,143,255,.3)}
+
+.auth-title{font-family:var(--fh);font-size:1.4rem;font-weight:800;color:var(--white);margin-bottom:.3rem}
+.auth-sub{font-size:.82rem;color:var(--sub);line-height:1.5}
+
+/* Close */
+.auth-close{position:absolute;top:1.2rem;right:1.5rem;background:rgba(255,255,255,.06);border:1px solid var(--border);color:var(--sub);width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.9rem;transition:all .2s}
+.auth-close:hover{background:rgba(244,63,94,.1);border-color:var(--rose);color:var(--rose)}
+
+/* Forms */
+.auth-body{padding:0 2rem 2rem}
+
+.auth-panel{display:none}
+.auth-panel.active{display:block}
+
+.af{margin-bottom:.9rem}
+.af label{display:block;font-size:.72rem;color:var(--sub);margin-bottom:.35rem;font-weight:600;letter-spacing:.2px}
+
+.af-input-wrap{position:relative}
+.af-input-wrap .af-icon{position:absolute;left:.85rem;top:50%;transform:translateY(-50%);font-size:.88rem;opacity:.45;pointer-events:none}
+.af input{
+  width:100%;
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--border2);
+  color:var(--text);
+  padding:.72rem .9rem .72rem 2.4rem;
+  border-radius:10px;
+  font-family:var(--fb);
+  font-size:.86rem;
+  outline:none;
+  transition:border-color .2s,background .2s;
+}
+.af input:focus{border-color:var(--blue);background:rgba(79,143,255,.05)}
+.af input::placeholder{color:var(--mute)}
+.af-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+
+/* Password toggle */
+.pw-toggle{position:absolute;right:.85rem;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--mute);cursor:pointer;font-size:.88rem;padding:0;transition:color .2s}
+.pw-toggle:hover{color:var(--sub)}
+
+/* Strength meter */
+.strength-bar{height:3px;border-radius:4px;background:var(--border);margin-top:.4rem;overflow:hidden;display:none}
+.strength-fill{height:100%;border-radius:4px;transition:width .3s,background .3s;width:0}
+.strength-label{font-size:.67rem;color:var(--mute);margin-top:.25rem;display:none}
+
+/* Options row */
+.auth-opts{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem}
+.auth-check{display:flex;align-items:center;gap:.45rem;cursor:pointer}
+.auth-check input[type=checkbox]{width:14px;height:14px;accent-color:var(--blue);cursor:pointer}
+.auth-check span{font-size:.76rem;color:var(--sub)}
+.auth-forgot{font-size:.76rem;color:var(--blue2);text-decoration:none;font-weight:600;cursor:pointer;background:none;border:none;font-family:var(--fb)}
+.auth-forgot:hover{text-decoration:underline}
+
+/* Divider */
+.auth-divider{display:flex;align-items:center;gap:.8rem;margin:1.1rem 0}
+.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:var(--border)}
+.auth-divider span{font-size:.7rem;color:var(--mute);white-space:nowrap;letter-spacing:.3px}
+
+/* Social buttons */
+.social-btns{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:1.1rem}
+.social-btn{display:flex;align-items:center;justify-content:center;gap:.5rem;background:rgba(255,255,255,.04);border:1px solid var(--border2);color:var(--text);padding:.62rem;border-radius:10px;font-size:.8rem;font-weight:600;cursor:pointer;font-family:var(--fb);transition:all .2s}
+.social-btn:hover{border-color:var(--blue2);background:rgba(79,143,255,.06)}
+.social-btn .sb-icon{font-size:1rem}
+
+/* Submit */
+.auth-submit{
+  width:100%;
+  background:linear-gradient(135deg,var(--blue),var(--cyan));
+  border:none;color:#fff;
+  padding:.85rem;
+  border-radius:11px;
+  font-family:var(--fh);
+  font-weight:800;
+  font-size:.95rem;
+  cursor:pointer;
+  transition:all .2s;
+  letter-spacing:.3px;
+  position:relative;
+  overflow:hidden;
+}
+.auth-submit::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,transparent 40%,rgba(255,255,255,.12));
+  pointer-events:none;
+}
+.auth-submit:hover{opacity:.88;transform:translateY(-1px);box-shadow:0 8px 24px rgba(79,143,255,.35)}
+.auth-submit:active{transform:translateY(0)}
+
+/* Error message */
+.auth-err{background:rgba(244,63,94,.08);border:1px solid rgba(244,63,94,.2);color:#fb7185;font-size:.78rem;padding:.6rem .9rem;border-radius:8px;margin-bottom:.9rem;display:none;align-items:center;gap:.4rem}
+.auth-err.show{display:flex}
+
+/* Agree terms */
+.auth-terms{font-size:.73rem;color:var(--mute);text-align:center;margin-top:.9rem;line-height:1.5}
+.auth-terms a{color:var(--blue2);text-decoration:none}
+.auth-terms a:hover{text-decoration:underline}
+
+/* Signup success screen */
+.auth-success{display:none;text-align:center;padding:2.5rem 1.5rem}
+.auth-success .as-icon{font-size:3.5rem;margin-bottom:1rem;display:block;animation:bounceIn .5s cubic-bezier(.34,1.56,.64,1)}
+.auth-success h3{font-family:var(--fh);font-size:1.3rem;font-weight:800;color:var(--white);margin-bottom:.5rem}
+.auth-success p{color:var(--sub);font-size:.84rem;line-height:1.6}
+
+/* Welcome banner inside nav */
+.nav-welcome{display:none;align-items:center;gap:.5rem;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);border-radius:8px;padding:.3rem .8rem;font-size:.78rem;color:var(--green);font-weight:600}
+
+/* Forgot password panel */
+.fp-panel{display:none}
+.fp-panel.active{display:block}
+
+/* ══════════════ FOOTER ══════════════ */
+.footer{border-top:1px solid var(--border);padding:2.5rem 5vw;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.fl{display:flex;gap:1.8rem;flex-wrap:wrap}
+.fl a{color:var(--mute);font-size:.78rem;text-decoration:none;transition:color .2s}
+.fl a:hover{color:var(--text)}
+.footer p{color:var(--mute);font-size:.74rem}
+
+.empty-st{grid-column:1/-1;text-align:center;padding:4rem;color:var(--sub)}
+.empty-st .ei{font-size:3.5rem;margin-bottom:1rem}
+.empty-st h3{font-family:var(--fh);font-size:1.1rem;color:var(--text);margin-bottom:.4rem}
+
+@media(max-width:700px){
+  nav ul{display:none}
+  h1{letter-spacing:-1px}
+  .m-detail-grid,.fg2-row,.af-row{grid-template-columns:1fr}
+  .fb-right{width:100%;justify-content:space-between}
+  .igrid{grid-template-columns:1fr}
+  .auth-modal{border-radius:18px}
+  .social-btns{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <a class="brand" href="#">
+    <div class="brand-icon">💼</div>
+    <div class="brand-name">WorkSphere<sup>INDIA</sup></div>
+  </a>
+  <ul>
+    <li><a href="#">Jobs</a></li>
+    <li><a href="#">Companies</a></li>
+    <li><a href="#">Govt Jobs</a></li>
+    <li><a href="#">Internships</a></li>
+    <li><a href="#">Salaries</a></li>
+  </ul>
+  <div class="nav-r">
+    <!-- Logged OUT state -->
+    <div id="navGuest" style="display:flex;gap:.6rem;align-items:center">
+      <button class="nbtn" onclick="openAuth('login')">Log In</button>
+      <button class="nbtn-p" onclick="openAuth('signup')">Sign Up Free</button>
+    </div>
+    <!-- Logged IN state -->
+    <div class="nav-user" id="navUser">
+      <div class="nav-welcome" id="navWelcome">🎉 Welcome back!</div>
+      <div class="nav-avatar" id="navAvatar" title="Your Profile"></div>
+      <span class="nav-user-name" id="navUserName"></span>
+      <button class="nav-logout" onclick="logOut()">Log Out</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-noise"></div>
+  <div class="hero-mesh"></div>
+  <div class="hero-grid"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div class="hero-inner">
+    <div class="hero-pre"><span class="dot"></span> 48,000+ Jobs Live Right Now</div>
+    <h1>Find Your <span class="g1">Dream Job</span><br>Private or <span class="g2">Government</span></h1>
+    <p class="hero-desc">India's most complete job portal — browse private sector careers from top startups & MNCs, plus every government vacancy from SSC, UPSC, Railways, Banking & more.</p>
+    <div class="search-mega">
+      <div class="si"><span class="icon">🔍</span><input type="text" id="srch" placeholder="Job title, skill, company…"/></div>
+      <div class="si"><span class="icon">📍</span>
+        <select id="locF">
+          <option value="">Any Location</option>
+          <option>Remote</option><option>Delhi / NCR</option><option>Mumbai</option>
+          <option>Bangalore</option><option>Hyderabad</option><option>Pune</option>
+          <option>Chennai</option><option>Kolkata</option><option>All India</option>
+        </select>
+      </div>
+      <div class="si"><span class="icon">💼</span>
+        <select id="typeF">
+          <option value="">All Types</option>
+          <option value="pvt">Private Sector</option>
+          <option value="gov">Government</option>
+        </select>
+      </div>
+      <button class="sbtn" onclick="doSearch()">Search Jobs →</button>
+    </div>
+    <div class="trust">
+      <div class="trust-stat"><strong>48K+</strong><span>Active Jobs</span></div>
+      <div class="trust-div"></div>
+      <div class="trust-stat"><strong>18K+</strong><span>Companies</span></div>
+      <div class="trust-div"></div>
+      <div class="trust-stat"><strong>5.2M+</strong><span>Aspirants</span></div>
+      <div class="trust-div"></div>
+      <div class="trust-stat"><strong>Govt + Private</strong><span>All in One</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ LOGOS MARQUEE ══ -->
+<div class="logos-bar">
+  <div class="logos-track">
+    <span class="logo-pill"><span class="lp-icon">🟠</span>Razorpay</span>
+    <span class="logo-pill"><span class="lp-icon">🚂</span>Indian Railways</span>
+    <span class="logo-pill"><span class="lp-icon">🔵</span>Flipkart</span>
+    <span class="logo-pill"><span class="lp-icon">🏛️</span>UPSC</span>
+    <span class="logo-pill"><span class="lp-icon">🟢</span>Infosys</span>
+    <span class="logo-pill"><span class="lp-icon">🔴</span>Zomato</span>
+    <span class="logo-pill"><span class="lp-icon">🏦</span>SBI</span>
+    <span class="logo-pill"><span class="lp-icon">🟣</span>CRED</span>
+    <span class="logo-pill"><span class="lp-icon">📋</span>SSC</span>
+    <span class="logo-pill"><span class="lp-icon">🟡</span>Wipro</span>
+    <span class="logo-pill"><span class="lp-icon">🪖</span>Indian Army</span>
+    <span class="logo-pill"><span class="lp-icon">🟢</span>Freshworks</span>
+    <span class="logo-pill"><span class="lp-icon">🟠</span>Razorpay</span>
+    <span class="logo-pill"><span class="lp-icon">🚂</span>Indian Railways</span>
+    <span class="logo-pill"><span class="lp-icon">🔵</span>Flipkart</span>
+    <span class="logo-pill"><span class="lp-icon">🏛️</span>UPSC</span>
+    <span class="logo-pill"><span class="lp-icon">🟢</span>Infosys</span>
+    <span class="logo-pill"><span class="lp-icon">🔴</span>Zomato</span>
+    <span class="logo-pill"><span class="lp-icon">🏦</span>SBI</span>
+    <span class="logo-pill"><span class="lp-icon">🟣</span>CRED</span>
+    <span class="logo-pill"><span class="lp-icon">📋</span>SSC</span>
+    <span class="logo-pill"><span class="lp-icon">🟡</span>Wipro</span>
+    <span class="logo-pill"><span class="lp-icon">🪖</span>Indian Army</span>
+    <span class="logo-pill"><span class="lp-icon">🟢</span>Freshworks</span>
+  </div>
+</div>
+
+<!-- ══ MAIN ══ -->
+<div class="page">
+  <div class="insights">
+    <div class="ins-card"><div class="ins-icon" style="background:rgba(79,143,255,.1)">📢</div><div class="ins-text"><strong>320</strong><span>New Today</span></div></div>
+    <div class="ins-card"><div class="ins-icon" style="background:rgba(16,185,129,.1)">🏛️</div><div class="ins-text"><strong>12,400</strong><span>Govt Vacancies</span></div></div>
+    <div class="ins-card"><div class="ins-icon" style="background:rgba(139,92,246,.1)">🏢</div><div class="ins-text"><strong>35,800</strong><span>Private Jobs</span></div></div>
+    <div class="ins-card"><div class="ins-icon" style="background:rgba(245,158,11,.1)">🎓</div><div class="ins-text"><strong>8,200</strong><span>Fresher Jobs</span></div></div>
+    <div class="ins-card"><div class="ins-icon" style="background:rgba(0,212,255,.1)">🌐</div><div class="ins-text"><strong>6,500</strong><span>Remote Jobs</span></div></div>
+  </div>
+
+  <div class="feat-band" id="featBand">
+    <div class="feat-band-glow"></div>
+    <div class="fb-left">
+      <div class="fb-logo">🚀</div>
+      <div class="fb-info">
+        <h3>Senior Product Manager</h3>
+        <p>Razorpay · Bangalore, India · Hybrid</p>
+        <div class="fb-meta">
+          <span class="fb-m">💼 <b>FinTech · 5–9 yrs</b></span>
+          <span class="fb-m">🎓 <b>Any Graduate</b></span>
+          <span class="fb-m">⏳ <b>Last: Apr 30, 2026</b></span>
+        </div>
+      </div>
+    </div>
+    <div class="fb-right">
+      <div class="fb-sal"><strong>₹40–65 LPA</strong><span>CTC per annum</span></div>
+      <button class="fb-apply" onclick="openFeatured()">Apply Now →</button>
+    </div>
+  </div>
+
+  <div class="cat-scroll" id="catBar">
+    <div class="cpill act" onclick="setCat(this,'')"><span class="cico">🌐</span>All Jobs</div>
+    <div class="cpill" onclick="setCat(this,'Engineering')"><span class="cico">💻</span>Engineering</div>
+    <div class="cpill" onclick="setCat(this,'Banking')"><span class="cico">🏦</span>Banking</div>
+    <div class="cpill" onclick="setCat(this,'Railway')"><span class="cico">🚂</span>Railway</div>
+    <div class="cpill" onclick="setCat(this,'Design')"><span class="cico">🎨</span>Design & UI</div>
+    <div class="cpill" onclick="setCat(this,'Teaching')"><span class="cico">🎓</span>Teaching</div>
+    <div class="cpill" onclick="setCat(this,'Defence')"><span class="cico">🪖</span>Defence</div>
+    <div class="cpill" onclick="setCat(this,'Marketing')"><span class="cico">📣</span>Marketing</div>
+    <div class="cpill" onclick="setCat(this,'Finance')"><span class="cico">📊</span>Finance</div>
+    <div class="cpill" onclick="setCat(this,'Data')"><span class="cico">🤖</span>Data & AI</div>
+    <div class="cpill" onclick="setCat(this,'Management')"><span class="cico">🏆</span>Management</div>
+    <div class="cpill" onclick="setCat(this,'Police')"><span class="cico">👮</span>Police</div>
+    <div class="cpill" onclick="setCat(this,'Healthcare')"><span class="cico">🏥</span>Healthcare</div>
+    <div class="cpill" onclick="setCat(this,'Sales')"><span class="cico">📈</span>Sales</div>
+  </div>
+
+  <div class="sh">
+    <div class="sh-left">
+      <h2>Latest Openings</h2>
+      <p id="jcount">Showing all jobs</p>
+    </div>
+    <a href="#">View all →</a>
+  </div>
+
+  <div class="filter-bar">
+    <span class="ftag on" onclick="setFtag(this,'')">All</span>
+    <span class="ftag gov" onclick="setFtag(this,'gov')">🏛️ Government</span>
+    <span class="ftag pvt" onclick="setFtag(this,'pvt')">🏢 Private</span>
+    <div class="fsep"></div>
+    <span class="ftag" onclick="setFtag(this,'new')">🆕 New</span>
+    <span class="ftag" onclick="setFtag(this,'hot')">🔥 Hot</span>
+    <span class="ftag" onclick="setFtag(this,'remote')">🌐 Remote</span>
+    <span class="ftag" onclick="setFtag(this,'fresher')">🎓 Freshers</span>
+    <span class="ftag" onclick="setFtag(this,'closing')">⏰ Closing Soon</span>
+  </div>
+
+  <div class="jgrid" id="jgrid"></div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer class="footer">
+  <a class="brand" href="#" style="text-decoration:none">
+    <div class="brand-icon">💼</div>
+    <div class="brand-name">WorkSphere</div>
+  </a>
+  <div class="fl">
+    <a href="#">About</a><a href="#">Jobs</a><a href="#">Companies</a>
+    <a href="#">Privacy</a><a href="#">Terms</a><a href="#">Contact</a>
+  </div>
+  <p>© 2026 WorkSphere India · College Project · All Rights Reserved</p>
+</footer>
+
+<!-- ══ JOB MODAL ══ -->
+<div class="overlay" id="overlay" onclick="maybeClose(event)">
+  <div class="modal" id="modalBox">
+    <div id="mForm">
+      <div class="m-hero">
+        <div class="m-company-row">
+          <div class="m-logo" id="mLogo"></div>
+          <div class="m-co"><h2 id="mTitle"></h2><p id="mSub"></p></div>
+        </div>
+        <div class="m-badges" id="mBadges"></div>
+        <button class="m-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="m-body">
+        <div class="m-detail-grid" id="mGrid"></div>
+        <div class="m-sec"><div class="m-sec-title">Requirements</div><ul class="m-list" id="mReqs"></ul></div>
+        <div class="m-sec"><div class="m-sec-title">Selection Process</div><ul class="m-list" id="mSel"></ul></div>
+        <div class="m-sec"><div class="m-sec-title">About the Role</div><p id="mAbout" style="font-size:.85rem;color:var(--sub);line-height:1.7"></p></div>
+        <div class="m-form">
+          <h4>📝 Submit Your Application</h4>
+          <div class="fg2-row">
+            <div class="fg2"><label>Full Name *</label><input id="aName" placeholder="Aditya Sharma"/></div>
+            <div class="fg2"><label>Email *</label><input type="email" id="aEmail" placeholder="you@email.com"/></div>
+          </div>
+          <div class="fg2-row">
+            <div class="fg2"><label>Mobile *</label><input type="tel" id="aMob" placeholder="+91 98765 43210"/></div>
+            <div class="fg2"><label>Experience</label>
+              <select id="aExp">
+                <option>Fresher (0–1 yr)</option><option>1–3 years</option>
+                <option>3–6 years</option><option>6–10 years</option><option>10+ years</option>
+              </select>
+            </div>
+          </div>
+          <div class="fg2-row">
+            <div class="fg2"><label>State</label>
+              <select id="aState">
+                <option value="">Select State</option>
+                <option>Delhi</option><option>Maharashtra</option><option>Karnataka</option>
+                <option>Uttar Pradesh</option><option>Tamil Nadu</option><option>Rajasthan</option>
+                <option>West Bengal</option><option>Gujarat</option><option>Telangana</option>
+                <option>Bihar</option><option>Madhya Pradesh</option><option>Other</option>
+              </select>
+            </div>
+            <div class="fg2"><label>Qualification</label>
+              <select id="aQual">
+                <option>10th Pass</option><option>12th Pass</option><option>Diploma/ITI</option>
+                <option>Graduation</option><option>Post Graduation</option><option>PhD</option>
+              </select>
+            </div>
+          </div>
+          <div class="fg2"><label>Why are you a great fit? (Optional)</label>
+            <textarea id="aCover" placeholder="Tell us about your relevant skills and experience…"></textarea>
+          </div>
+          <button class="m-sub-btn" onclick="submitApp()">Submit Application →</button>
+        </div>
+      </div>
+    </div>
+    <div class="m-success" id="mSuccess">
+      <span class="ms-icon">🎉</span>
+      <h3>Application Sent!</h3>
+      <p>Your application was submitted successfully.<br>The recruiter will contact you within 3–5 business days.<br>Check your email for confirmation.</p>
+      <div class="m-ref" id="mRef"></div>
+      <br/><br/>
+      <button class="nbtn-p" style="padding:.6rem 2.5rem" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ AUTH MODAL ══ -->
+<div class="auth-overlay" id="authOverlay" onclick="authMaybeClose(event)">
+  <div class="auth-modal" id="authModal">
+
+    <!-- Close button -->
+    <button class="auth-close" onclick="closeAuth()">✕</button>
+
+    <!-- Header -->
+    <div class="auth-header">
+      <div class="auth-brand">
+        <div class="auth-brand-icon">💼</div>
+        <span class="auth-brand-name">WorkSphere</span>
+      </div>
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin" onclick="switchTab('login')">Log In</button>
+        <button class="auth-tab" id="tabSignup" onclick="switchTab('signup')">Sign Up</button>
+      </div>
+    </div>
+
+    <div class="auth-body">
+
+      <!-- ── LOGIN PANEL ── -->
+      <div class="auth-panel active" id="panelLogin">
+        <div style="margin-bottom:1.2rem">
+          <div class="auth-title">Welcome back 👋</div>
+          <div class="auth-sub">Log in to your WorkSphere account</div>
+        </div>
+
+        <!-- Social -->
+        <div class="social-btns">
+          <button class="social-btn" onclick="socialLogin('Google')">
+            <span class="sb-icon">🌐</span> Google
+          </button>
+          <button class="social-btn" onclick="socialLogin('LinkedIn')">
+            <span class="sb-icon">💼</span> LinkedIn
+          </button>
+        </div>
+
+        <div class="auth-divider"><span>or continue with email</span></div>
+
+        <div class="auth-err" id="loginErr">⚠️ <span id="loginErrMsg"></span></div>
+
+        <div class="af">
+          <label>Email Address</label>
+          <div class="af-input-wrap">
+            <span class="af-icon">✉️</span>
+            <input type="email" id="lEmail" placeholder="you@email.com" autocomplete="email"/>
+          </div>
+        </div>
+        <div class="af">
+          <label>Password</label>
+          <div class="af-input-wrap">
+            <span class="af-icon">🔒</span>
+            <input type="password" id="lPass" placeholder="Enter your password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"/>
+            <button class="pw-toggle" onclick="togglePw('lPass',this)" type="button">👁️</button>
+          </div>
+        </div>
+
+        <div class="auth-opts">
+          <label class="auth-check">
+            <input type="checkbox" id="rememberMe"/> <span>Remember me</span>
+          </label>
+          <button class="auth-forgot" onclick="switchTab('forgot')">Forgot password?</button>
+        </div>
+
+        <button class="auth-submit" onclick="doLogin()">Log In to WorkSphere →</button>
+
+        <div class="auth-terms">Don't have an account? <a onclick="switchTab('signup')" style="cursor:pointer">Create one free →</a></div>
+      </div>
+
+      <!-- ── SIGNUP PANEL ── -->
+      <div class="auth-panel" id="panelSignup">
+        <div style="margin-bottom:1.2rem">
+          <div class="auth-title">Create your account ✨</div>
+          <div class="auth-sub">Join 5.2M+ job seekers on WorkSphere</div>
+        </div>
+
+        <div class="social-btns">
+          <button class="social-btn" onclick="socialLogin('Google')">
+            <span class="sb-icon">🌐</span> Google
+          </button>
+          <button class="social-btn" onclick="socialLogin('LinkedIn')">
+            <span class="sb-icon">💼</span> LinkedIn
+          </button>
+        </div>
+
+        <div class="auth-divider"><span>or sign up with email</span></div>
+
+        <div class="auth-err" id="signupErr">⚠️ <span id="signupErrMsg"></span></div>
+
+        <div class="af-row">
+          <div class="af">
+            <label>First Name</label>
+            <div class="af-input-wrap">
+              <span class="af-icon">👤</span>
+              <input type="text" id="sFirst" placeholder="Aditya" autocomplete="given-name"/>
+            </div>
+          </div>
+          <div class="af">
+            <label>Last Name</label>
+            <div class="af-input-wrap">
+              <span class="af-icon">👤</span>
+              <input type="text" id="sLast" placeholder="Sharma" autocomplete="family-name"/>
+            </div>
+          </div>
+        </div>
+
+        <div class="af">
+          <label>Email Address</label>
+          <div class="af-input-wrap">
+            <span class="af-icon">✉️</span>
+            <input type="email" id="sEmail" placeholder="you@email.com" autocomplete="email"/>
+          </div>
+        </div>
+
+        <div class="af">
+          <label>Mobile Number</label>
+          <div class="af-input-wrap">
+            <span class="af-icon">📱</span>
+            <input type="tel" id="sMobile" placeholder="+91 98765 43210" autocomplete="tel"/>
+          </div>
+        </div>
+
+        <div class="af">
+          <label>Password</label>
+          <div class="af-input-wrap">
+            <span class="af-icon">🔒</span>
+            <input type="password" id="sPass" placeholder="Min. 8 characters" autocomplete="new-password" oninput="checkStrength(this.value)"/>
+            <button class="pw-toggle" onclick="togglePw('sPass',this)" type="button">👁️</button>
+          </div>
+          <div class="strength-bar" id="strengthBar"><div class="strength-fill" id="strengthFill"></div></div>
+          <div class="strength-label" id="strengthLabel"></div>
+        </div>
+
+        <div class="af">
+          <label>I am looking for…</label>
+          <div class="af-input-wrap">
+            <span class="af-icon">🎯</span>
+            <input type="text" id="sRole" placeholder="e.g. Software Engineer, Government Job, MBA…"/>
+          </div>
+        </div>
+
+        <div class="auth-opts" style="margin-bottom:.9rem">
+          <label class="auth-check">
+            <input type="checkbox" id="agreeTerms"/>
+            <span>I agree to the <a href="#" style="color:var(--blue2)">Terms</a> & <a href="#" style="color:var(--blue2)">Privacy Policy</a></span>
+          </label>
+        </div>
+
+        <button class="auth-submit" onclick="doSignup()">Create My Account →</button>
+
+        <div class="auth-terms" style="margin-top:.8rem">Already have an account? <a onclick="switchTab('login')" style="cursor:pointer">Log in →</a></div>
+      </div>
+
+      <!-- ── FORGOT PASSWORD PANEL ── -->
+      <div class="auth-panel" id="panelForgot">
+        <div style="margin-bottom:1.4rem">
+          <div class="auth-title">Reset password 🔑</div>
+          <div class="auth-sub">We'll send a reset link to your email address</div>
+        </div>
+
+        <div class="auth-err" id="fpErr">⚠️ <span id="fpErrMsg"></span></div>
+
+        <div class="af">
+          <label>Registered Email Address</label>
+          <div class="af-input-wrap">
+            <span class="af-icon">✉️</span>
+            <input type="email" id="fpEmail" placeholder="you@email.com"/>
+          </div>
+        </div>
+
+        <button class="auth-submit" onclick="doForgot()" style="margin-bottom:.8rem">Send Reset Link →</button>
+        <div class="auth-terms"><a onclick="switchTab('login')" style="cursor:pointer">← Back to Log In</a></div>
+      </div>
+
+      <!-- ── SUCCESS SCREEN ── -->
+      <div class="auth-success" id="authSuccess">
+        <span class="as-icon">🎊</span>
+        <h3 id="successTitle">Account Created!</h3>
+        <p id="successMsg">Welcome to WorkSphere! Your account is ready.<br>You're now logged in and can apply to jobs.</p>
+        <br/><br/>
+        <button class="auth-submit" onclick="closeAuth()" style="max-width:200px;margin:0 auto">Get Started →</button>
+      </div>
+
+    </div><!-- end auth-body -->
+  </div>
+</div>
+
+<!-- ══ TOAST ══ -->
+<div class="toast" id="toast">✅ Application submitted successfully!</div>
+
+<script>
+/* ════════════════════════════════════════
+   AUTH SYSTEM — simple in-memory store
+   (In real apps this connects to a backend)
+   ════════════════════════════════════════ */
+
+// Simulate a registered users store (persisted in sessionStorage)
+function getUsers() {
+  try { return JSON.parse(sessionStorage.getItem('ws_users') || '[]'); } catch { return []; }
+}
+function saveUsers(u) { sessionStorage.setItem('ws_users', JSON.stringify(u)); }
+function getCurrentUser() {
+  try { return JSON.parse(sessionStorage.getItem('ws_current') || 'null'); } catch { return null; }
+}
+function setCurrentUser(u) {
+  if (u) sessionStorage.setItem('ws_current', JSON.stringify(u));
+  else sessionStorage.removeItem('ws_current');
+}
+
+// Restore session on page load
+window.addEventListener('DOMContentLoaded', () => {
+  const u = getCurrentUser();
+  if (u) updateNavForUser(u);
+});
+
+function updateNavForUser(u) {
+  document.getElementById('navGuest').style.display = 'none';
+  const nu = document.getElementById('navUser');
+  nu.style.display = 'flex';
+  document.getElementById('navUserName').textContent = u.firstName;
+  document.getElementById('navAvatar').textContent = u.firstName[0].toUpperCase();
+  // flash welcome only when just logged in
+  if (u._justLoggedIn) {
+    const w = document.getElementById('navWelcome');
+    w.style.display = 'flex';
+    setTimeout(() => w.style.display = 'none', 4000);
+    delete u._justLoggedIn;
+    setCurrentUser(u);
+  }
+}
+
+function resetNavForGuest() {
+  document.getElementById('navGuest').style.display = 'flex';
+  document.getElementById('navUser').style.display = 'none';
+}
+
+function logOut() {
+  setCurrentUser(null);
+  resetNavForGuest();
+  showToast('👋 Logged out successfully.');
+}
+
+/* ─── AUTH MODAL OPEN / CLOSE ─── */
+let authCurrentTab = 'login';
+
+function openAuth(tab = 'login') {
+  switchTab(tab, true);
+  document.getElementById('authOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeAuth() {
+  document.getElementById('authOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+  // reset success screens after transition
+  setTimeout(() => {
+    document.getElementById('authSuccess').style.display = 'none';
+    ['panelLogin','panelSignup','panelForgot'].forEach(id => {
+      document.getElementById(id).classList.remove('active');
+    });
+    switchTab('login', true);
+  }, 300);
+}
+function authMaybeClose(e) {
+  if (e.target === document.getElementById('authOverlay')) closeAuth();
+}
+
+function switchTab(tab, silent) {
+  authCurrentTab = tab;
+
+  // Update tab buttons
+  document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
+  document.getElementById('tabSignup').classList.toggle('active', tab === 'signup');
+
+  // Hide/show tab bar for forgot
+  document.querySelector('.auth-tabs').style.display = (tab === 'forgot') ? 'none' : '';
+
+  // Hide success
+  document.getElementById('authSuccess').style.display = 'none';
+
+  // Show right panel
+  ['panelLogin','panelSignup','panelForgot'].forEach(id => {
+    document.getElementById(id).classList.remove('active');
+  });
+  const map = { login:'panelLogin', signup:'panelSignup', forgot:'panelForgot' };
+  if (map[tab]) document.getElementById(map[tab]).classList.add('active');
+
+  // Clear errors
+  ['loginErr','signupErr','fpErr'].forEach(id => document.getElementById(id).classList.remove('show'));
+}
+
+/* ─── PASSWORD TOGGLE ─── */
+function togglePw(id, btn) {
+  const inp = document.getElementById(id);
+  if (inp.type === 'password') { inp.type = 'text'; btn.textContent = '🙈'; }
+  else { inp.type = 'password'; btn.textContent = '👁️'; }
+}
+
+/* ─── PASSWORD STRENGTH ─── */
+function checkStrength(pw) {
+  const bar = document.getElementById('strengthBar');
+  const fill = document.getElementById('strengthFill');
+  const lbl = document.getElementById('strengthLabel');
+  bar.style.display = pw.length ? 'block' : 'none';
+  lbl.style.display = pw.length ? 'block' : 'none';
+  let score = 0;
+  if (pw.length >= 8) score++;
+  if (/[A-Z]/.test(pw)) score++;
+  if (/[0-9]/.test(pw)) score++;
+  if (/[^A-Za-z0-9]/.test(pw)) score++;
+  const configs = [
+    { w: '25%', bg: '#f43f5e', t: 'Weak' },
+    { w: '50%', bg: '#f59e0b', t: 'Fair' },
+    { w: '75%', bg: '#3b82f6', t: 'Good' },
+    { w: '100%', bg: '#10b981', t: 'Strong' },
+  ];
+  const c = configs[Math.max(score - 1, 0)];
+  fill.style.width = c.w;
+  fill.style.background = c.bg;
+  lbl.textContent = c.t;
+  lbl.style.color = c.bg;
+}
+
+/* ─── VALIDATION HELPERS ─── */
+function showAuthErr(id, msg) {
+  const el = document.getElementById(id);
+  document.getElementById(id + 'Msg').textContent = msg;
+  el.classList.add('show');
+}
+function hideAuthErr(id) { document.getElementById(id).classList.remove('show'); }
+
+function validateEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
+function validatePhone(p) { return /^[6-9]\d{9}$/.test(p.replace(/[\s+\-]/g,'')); }
+
+/* ─── DO LOGIN ─── */
+function doLogin() {
+  hideAuthErr('loginErr');
+  const email = document.getElementById('lEmail').value.trim();
+  const pass  = document.getElementById('lPass').value;
+
+  if (!email || !pass) { showAuthErr('loginErr','Please fill in all fields.'); return; }
+  if (!validateEmail(email)) { showAuthErr('loginErr','Please enter a valid email address.'); return; }
+
+  const users = getUsers();
+  const user = users.find(u => u.email.toLowerCase() === email.toLowerCase());
+
+  if (!user) { showAuthErr('loginErr','No account found with this email. Please sign up first.'); return; }
+  if (user.password !== btoa(pass)) { showAuthErr('loginErr','Incorrect password. Please try again.'); return; }
+
+  user._justLoggedIn = true;
+  setCurrentUser(user);
+  updateNavForUser(user);
+
+  // Show success then close
+  document.getElementById('panelLogin').classList.remove('active');
+  document.getElementById('authSuccess').style.display = 'block';
+  document.getElementById('successTitle').textContent = `Welcome back, ${user.firstName}! 👋`;
+  document.getElementById('successMsg').textContent = 'You\'re now logged in. Explore thousands of jobs tailored for you.';
+
+  setTimeout(() => closeAuth(), 2200);
+}
+
+/* ─── DO SIGNUP ─── */
+function doSignup() {
+  hideAuthErr('signupErr');
+  const first  = document.getElementById('sFirst').value.trim();
+  const last   = document.getElementById('sLast').value.trim();
+  const email  = document.getElementById('sEmail').value.trim();
+  const mobile = document.getElementById('sMobile').value.trim();
+  const pass   = document.getElementById('sPass').value;
+  const agree  = document.getElementById('agreeTerms').checked;
+
+  if (!first || !last) { showAuthErr('signupErr','Please enter your full name.'); return; }
+  if (!validateEmail(email)) { showAuthErr('signupErr','Please enter a valid email address.'); return; }
+  if (!validatePhone(mobile)) { showAuthErr('signupErr','Please enter a valid 10-digit Indian mobile number.'); return; }
+  if (pass.length < 8) { showAuthErr('signupErr','Password must be at least 8 characters long.'); return; }
+  if (!agree) { showAuthErr('signupErr','Please accept the Terms & Privacy Policy to continue.'); return; }
+
+  const users = getUsers();
+  if (users.find(u => u.email.toLowerCase() === email.toLowerCase())) {
+    showAuthErr('signupErr','An account with this email already exists. Try logging in.');
+    return;
+  }
+
+  const newUser = {
+    id: Date.now(),
+    firstName: first,
+    lastName: last,
+    email,
+    mobile,
+    password: btoa(pass), // base64 — demo only, never do this in production!
+    joinedAt: new Date().toISOString(),
+    role: document.getElementById('sRole').value.trim()
+  };
+  users.push(newUser);
+  saveUsers(users);
+
+  newUser._justLoggedIn = true;
+  setCurrentUser(newUser);
+  updateNavForUser(newUser);
+
+  // Show success
+  document.getElementById('panelSignup').classList.remove('active');
+  document.getElementById('authSuccess').style.display = 'block';
+  document.getElementById('successTitle').textContent = `You're in, ${first}! 🎊`;
+  document.getElementById('successMsg').textContent = 'Your WorkSphere account is ready. Start exploring 48,000+ jobs across India right now!';
+
+  setTimeout(() => closeAuth(), 2400);
+}
+
+/* ─── FORGOT PASSWORD ─── */
+function doForgot() {
+  hideAuthErr('fpErr');
+  const email = document.getElementById('fpEmail').value.trim();
+  if (!validateEmail(email)) { showAuthErr('fpErr','Please enter a valid email address.'); return; }
+
+  const users = getUsers();
+  const user = users.find(u => u.email.toLowerCase() === email.toLowerCase());
+
+  // Show same message regardless so we don't leak whether email exists
+  document.getElementById('panelForgot').classList.remove('active');
+  document.getElementById('authSuccess').style.display = 'block';
+  document.getElementById('successTitle').textContent = 'Reset link sent! 📬';
+  document.getElementById('successMsg').textContent = `If an account exists for ${email}, you'll receive a password reset link shortly. Check your inbox and spam folder.`;
+}
+
+/* ─── SOCIAL LOGIN (demo) ─── */
+function socialLogin(provider) {
+  closeAuth();
+  const demoUser = {
+    id: Date.now(),
+    firstName: provider === 'Google' ? 'Google' : 'LinkedIn',
+    lastName: 'User',
+    email: provider.toLowerCase() + '@demo.com',
+    _justLoggedIn: true
+  };
+  setCurrentUser(demoUser);
+  updateNavForUser(demoUser);
+  showToast(`✅ Signed in with ${provider}!`);
+}
+
+/* ════════════════════════════════════════
+   JOB DATA & RENDERING (unchanged logic)
+   ════════════════════════════════════════ */
+const JOBS = [
+  {id:1,type:'pvt',cat:'Engineering',title:'Senior Frontend Engineer',company:'Razorpay',logo:'🟠',logoBg:'rgba(255,107,0,.12)',location:'Bangalore · Hybrid',salary:'₹24–40 LPA',salPer:'per annum',exp:'4–8 yrs',qual:'B.Tech/BE',vacancies:'12',lastDate:'Apr 30, 2026',posted:'Apr 01, 2026',tags:['hot','pvt'],skills:['React','TypeScript','System Design','GraphQL'],reqs:["B.Tech/BE in CS, IT or equivalent",'4+ years of frontend development experience','Deep knowledge of React, TypeScript, and modern web APIs','Experience with micro-frontends or design systems is a plus'],selection:['Online Assessment (DSA + System Design)','Technical Round 1 (Coding)','Technical Round 2 (System Design)','HR & Culture Fit Round'],about:'Join Razorpay\'s platform team to build the next generation of payment experiences used by millions of Indians.'},
+  {id:2,type:'pvt',cat:'Design',title:'Senior Product Designer',company:'CRED',logo:'💳',logoBg:'rgba(139,92,246,.12)',location:'Bangalore · On-site',salary:'₹18–28 LPA',salPer:'per annum',exp:'3–6 yrs',qual:'Any Graduate',vacancies:'5',lastDate:'May 5, 2026',posted:'Apr 02, 2026',tags:['new','pvt'],skills:['Figma','Motion Design','User Research','Prototyping'],reqs:['3+ years of product design experience at a consumer tech company','Expert-level Figma skills with a strong portfolio','Experience conducting user research and usability testing','Ability to work in fast-paced agile environments'],selection:['Portfolio Review','Design Challenge (take-home)','Design Critique Round','Leadership Interview'],about:'CRED is looking for a Senior Product Designer to craft delightful experiences for its premium member base.'},
+  {id:3,type:'pvt',cat:'Data',title:'Machine Learning Engineer',company:'Swiggy',logo:'🍕',logoBg:'rgba(255,80,0,.1)',location:'Hyderabad · Hybrid',salary:'₹22–38 LPA',salPer:'per annum',exp:'3–7 yrs',qual:'B.Tech/M.Tech',vacancies:'8',lastDate:'Apr 25, 2026',posted:'Mar 30, 2026',tags:['hot','pvt','remote'],skills:['PyTorch','MLOps','SQL','Recommender Systems'],reqs:['B.Tech or M.Tech in CS/Statistics or related field','3+ years of hands-on ML model building & deployment','Experience with large-scale data pipelines','Familiarity with recommendation or ranking systems preferred'],selection:['Resume Shortlisting','Online ML Assessment','Technical Interview (ML + Coding)','System Design Round','Manager Round'],about:'Swiggy\'s ML team builds the intelligence behind food discovery, personalized recommendations, and real-time delivery optimization.'},
+  {id:4,type:'pvt',cat:'Engineering',title:'Backend Engineer — Go/Microservices',company:'Zepto',logo:'⚡',logoBg:'rgba(245,158,11,.1)',location:'Mumbai · On-site',salary:'₹16–26 LPA',salPer:'per annum',exp:'2–5 yrs',qual:'B.Tech/BE',vacancies:'15',lastDate:'May 10, 2026',posted:'Apr 03, 2026',tags:['new','hot','pvt'],skills:['Go','Kafka','PostgreSQL','Docker','K8s'],reqs:['2+ years of backend engineering in Go or Python','Experience building distributed, high-throughput systems','Strong knowledge of databases (SQL + NoSQL)','Experience with event-driven architecture (Kafka) preferred'],selection:['Online Coding Round','Technical Interview 1 (DSA)','Technical Interview 2 (System Design)','Founder Round'],about:'Zepto\'s 10-minute delivery promise requires blazing-fast, highly reliable backend systems. You\'ll build microservices that process thousands of orders per second.'},
+  {id:5,type:'pvt',cat:'Management',title:'Product Manager — Growth',company:'Meesho',logo:'🛍️',logoBg:'rgba(236,72,153,.1)',location:'Bangalore · Hybrid',salary:'₹28–45 LPA',salPer:'per annum',exp:'3–7 yrs',qual:'MBA/Any Graduate',vacancies:'4',lastDate:'Apr 28, 2026',posted:'Mar 28, 2026',tags:['pvt','hot'],skills:['Growth Hacking','SQL','A/B Testing','User Funnels','Roadmapping'],reqs:['3+ years of product management experience','Strong data fluency — comfortable writing SQL queries','Experience with growth levers in consumer internet products','MBA from top-tier institute preferred but not mandatory'],selection:['PM Assignment (Case Study)','Analytical Round','Cross-functional Interview','Leadership Round'],about:'Meesho is India\'s leading social commerce platform. As a Growth PM, you\'ll own top-of-funnel metrics and drive user acquisition.'},
+  {id:6,type:'pvt',cat:'Marketing',title:'Performance Marketing Manager',company:'PhonePe',logo:'📱',logoBg:'rgba(79,143,255,.12)',location:'Bangalore · On-site',salary:'₹14–22 LPA',salPer:'per annum',exp:'2–5 yrs',qual:'Any Graduate / MBA',vacancies:'6',lastDate:'May 2, 2026',posted:'Apr 01, 2026',tags:['pvt'],skills:['Google Ads','Meta Ads','Attribution','SQL','AppsFlyer'],reqs:['2+ years of performance/digital marketing experience','Hands-on experience with Google UAC, Meta App Campaigns','Strong analytical skills and comfort with campaign data','Experience with mobile attribution tools (AppsFlyer, Adjust)'],selection:['Aptitude + Marketing Test','Case Study Presentation','Marketing Leadership Interview','HR Round'],about:'PhonePe\'s growth marketing team drives acquisition across channels for India\'s #1 payments app.'},
+  {id:7,type:'pvt',cat:'Finance',title:'Financial Analyst',company:'Groww',logo:'📊',logoBg:'rgba(16,185,129,.1)',location:'Bangalore · Hybrid',salary:'₹10–18 LPA',salPer:'per annum',exp:'1–3 yrs',qual:'CA / MBA Finance',vacancies:'10',lastDate:'Apr 22, 2026',posted:'Mar 25, 2026',tags:['pvt','fresher'],skills:['Excel','Financial Modeling','DCF','SQL','PowerBI'],reqs:['CA or MBA Finance from recognised institution','1+ years of financial analysis or investment banking experience','Advanced Excel and financial modeling skills','Familiarity with equity markets and financial instruments'],selection:['Resume Screening','Analytical Test','Case Interview','HR Interview'],about:'Groww is building India\'s most trusted investment platform. As a Financial Analyst you\'ll support strategic decisions with deep financial analysis.'},
+  {id:8,type:'pvt',cat:'Sales',title:'Enterprise Sales Manager',company:'Freshworks',logo:'🌿',logoBg:'rgba(16,185,129,.12)',location:'Chennai · On-site',salary:'₹12–20 LPA',salPer:'per annum',exp:'2–5 yrs',qual:'Any Graduate / MBA',vacancies:'20',lastDate:'May 15, 2026',posted:'Apr 02, 2026',tags:['pvt'],skills:['B2B Sales','CRM','Negotiation','SaaS','Solution Selling'],reqs:['2+ years of B2B / SaaS sales experience','Proven track record of exceeding quarterly quotas','Strong communication and stakeholder management skills','Experience with CRM tools (Salesforce, HubSpot)'],selection:['Initial Screening Call','Sales Pitch Round','Panel Interview','Background Verification'],about:'Freshworks is a global SaaS leader. In this role you\'ll own a portfolio of enterprise accounts and negotiate complex deals.'},
+  {id:9,type:'pvt',cat:'Engineering',title:'DevOps / SRE Engineer',company:'Ola',logo:'🚗',logoBg:'rgba(16,185,129,.1)',location:'Bangalore · Remote',salary:'₹15–24 LPA',salPer:'per annum',exp:'2–5 yrs',qual:'B.Tech/BE',vacancies:'7',lastDate:'Apr 20, 2026',posted:'Mar 20, 2026',tags:['remote','pvt'],skills:['AWS','Kubernetes','Terraform','CI/CD','Prometheus'],reqs:['2+ years of DevOps / SRE experience','Strong AWS or GCP cloud infrastructure expertise','Hands-on with Kubernetes, Helm, Terraform','Experience with observability stacks (Prometheus, Grafana, ELK)'],selection:['Online Technical Test','System Design Interview','DevOps Deep Dive Round','HR Round'],about:'Ola\'s SRE team ensures the reliability and scalability of infrastructure serving tens of millions of rides.'},
+  {id:10,type:'pvt',cat:'Data',title:'Data Analyst — Business Intelligence',company:'Dream11',logo:'🏏',logoBg:'rgba(245,158,11,.1)',location:'Mumbai · On-site',salary:'₹8–14 LPA',salPer:'per annum',exp:'0–3 yrs',qual:'Any Graduate',vacancies:'12',lastDate:'May 8, 2026',posted:'Apr 03, 2026',tags:['new','pvt','fresher'],skills:['SQL','Python','Tableau','Statistics','Excel'],reqs:['Strong SQL skills — comfortable with complex window functions','Python (pandas, numpy) for data manipulation','Experience with BI tools (Tableau, Superset, Looker)','Statistical thinking and ability to interpret data trends'],selection:['SQL/Python Test','Data Case Study','Analytics Interview','Manager Round'],about:'Dream11 serves 220M+ fantasy sports users. You\'ll build dashboards and run cohort analyses.'},
+  {id:11,type:'gov',cat:'Railway',title:'Group D Multi-Tasking Worker',company:'Railway Recruitment Board',logo:'🚂',logoBg:'rgba(16,185,129,.1)',location:'All India',salary:'₹18,000–₹56,900',salPer:'per month',exp:'No exp required',qual:'10th Pass',vacancies:'22,195',lastDate:'Apr 30, 2026',posted:'Apr 01, 2026',tags:['hot','gov','new'],skills:['Physical Fitness','Basic Math','General Knowledge','Reasoning'],reqs:['10th Pass (Matric) from any recognized board','Age: 18–33 years (OBC: +3 yrs, SC/ST: +5 yrs)','Physically fit as per Indian Railways medical standards','Indian Nationality mandatory'],selection:['Computer Based Test (CBT)','Physical Efficiency Test (PET)','Document Verification','Medical Examination'],about:'RRB Group D recruitment 2026 fills 22,195 vacancies across Indian Railways.'},
+  {id:12,type:'gov',cat:'Banking',title:'Limited Branch Officer (LBO)',company:'Punjab & Sind Bank',logo:'🏦',logoBg:'rgba(79,143,255,.1)',location:'All India',salary:'₹36,000–₹63,840',salPer:'per month',exp:'Freshers OK',qual:'Graduation',vacancies:'1,000',lastDate:'Apr 20, 2026',posted:'Apr 01, 2026',tags:['new','hot','gov'],skills:['Banking Awareness','Reasoning','Quantitative Aptitude','English'],reqs:['Any Graduate with min. 60% marks (55% for SC/ST/PwBD)','Age: 20–30 years as per govt norms','Computer literacy required','Proficiency in local language preferred'],selection:['Online Aptitude Test','Psychometric Test','Group Discussion','Personal Interview'],about:'Punjab and Sind Bank invites applications for 1000 Limited Branch Officer posts across India.'},
+  {id:13,type:'gov',cat:'Engineering',title:'SSC CGL — Various Group B & C Posts',company:'Staff Selection Commission',logo:'📋',logoBg:'rgba(245,158,11,.1)',location:'All India',salary:'₹25,500–₹81,100',salPer:'per month',exp:'No exp needed',qual:'Graduation',vacancies:'14,582',lastDate:'Result Awaited',posted:'Mar 15, 2026',tags:['hot','gov'],skills:['Quantitative Aptitude','English Language','General Awareness','Reasoning'],reqs:["Any Bachelor's Degree from a recognized university",'Age: 18–32 years (post-dependent)','Indian Nationality mandatory','Basic computer knowledge for Tier IV posts'],selection:['Tier I — Preliminary CBT','Tier II — Mains CBT','Tier III — Descriptive Paper','Tier IV — Skill Test / DV'],about:'SSC CGL 2025 recruits for Income Tax Inspector, ASO, Junior Statistical Officer, and 20+ Group B & C posts.'},
+  {id:14,type:'gov',cat:'Defence',title:'Soldier General Duty (GD)',company:'Indian Army',logo:'🪖',logoBg:'rgba(16,185,129,.1)',location:'All India',salary:'₹21,700–₹69,100',salPer:'per month',exp:'No exp needed',qual:'10th Pass',vacancies:'8,000+',lastDate:'May 31, 2026',posted:'Apr 01, 2026',tags:['new','gov'],skills:['Physical Fitness','Stamina','Medical Standards','GK & Math'],reqs:['10th Pass with 45% in aggregate','Age: 17.5–21 years','Height: 169 cm (Gen/OBC), 166 cm (SC/ST)','Must pass Army medical standards'],selection:['Online Registration','Physical Fitness Test (PFT)','Medical Examination','Common Entrance Examination (CEE)','Document Verification'],about:'Indian Army Soldier GD recruitment 2026. Serve the nation with excellent pay, pension, and career growth.'},
+  {id:15,type:'gov',cat:'Teaching',title:'Junior Basic Teacher (JBT)',company:'HP Rajya Chayan Aayog',logo:'🎓',logoBg:'rgba(139,92,246,.1)',location:'Himachal Pradesh',salary:'₹10,300–₹34,800',salPer:'per month + GP',exp:'No exp needed',qual:'12th Pass + D.El.Ed',vacancies:'600',lastDate:'Apr 25, 2026',posted:'Mar 31, 2026',tags:['new','gov'],skills:['Child Psychology','Curriculum Design','Classroom Management','Pedagogy'],reqs:['Senior Secondary (12th Pass) with min. 50% marks','2-year D.El.Ed / JBT from NCTE-recognised institution','HPTET Certificate mandatory','HP State Domicile required'],selection:['Written Test (CTET / HPTET)','Merit List Preparation','Document Verification','Final Posting'],about:'HPRCA announces 600 JBT posts for primary schools across Himachal Pradesh with 7th Pay Commission benefits.'},
+  {id:16,type:'gov',cat:'Police',title:'Sub-Inspector (SI) — Civil Police',company:'Rajasthan Police',logo:'👮',logoBg:'rgba(244,63,94,.1)',location:'Rajasthan',salary:'₹33,800–₹1,07,000',salPer:'per month',exp:'No exp needed',qual:'Graduation',vacancies:'859',lastDate:'Apr 15, 2026',posted:'Mar 22, 2026',tags:['gov','closing'],skills:['Logical Reasoning','General Knowledge','Physical Fitness','Legal Awareness'],reqs:["Any Bachelor's Degree from recognised university",'Age: 20–25 years (relaxation for reserved categories)','Height: 168 cm (Male), 152 cm (Female)','Must clear physical and medical fitness standards'],selection:['Written Examination (Paper I & II)','Physical Efficiency Test (PET)','Physical Standard Test (PST)','Document Verification & Medical'],about:'Rajasthan Police SI Recruitment 2026 for 859 posts with excellent pay and career progression.'},
+  {id:17,type:'gov',cat:'Healthcare',title:'Staff Nurse — General Nursing',company:'AIIMS New Delhi',logo:'🏥',logoBg:'rgba(16,185,129,.1)',location:'New Delhi',salary:'₹44,900–₹1,42,400',salPer:'per month',exp:'No exp needed',qual:'B.Sc Nursing',vacancies:'250',lastDate:'Apr 18, 2026',posted:'Mar 28, 2026',tags:['gov','new'],skills:['Patient Care','Clinical Nursing','ICU/CCU Protocols','Medical Records','Team Work'],reqs:['B.Sc Nursing (4-year) from recognised institution','Valid RNC/INC registration mandatory','Age: 18–30 years (relaxation for SC/ST/OBC)','Fluency in Hindi and English'],selection:['Online CBT Examination','Skill Test / Practical Assessment','Document Verification','Medical Fitness Test'],about:'AIIMS New Delhi Staff Nurse recruitment 2026 for General Nursing posts across various departments.'},
+  {id:18,type:'gov',cat:'Banking',title:'Probationary Officer (PO)',company:'State Bank of India (SBI)',logo:'🏛️',logoBg:'rgba(16,185,129,.1)',location:'All India',salary:'₹41,960–₹63,840',salPer:'per month',exp:'No exp needed',qual:'Graduation',vacancies:'2,000+',lastDate:'Apr 30, 2026',posted:'Apr 01, 2026',tags:['hot','gov','fresher'],skills:['Quantitative Aptitude','English','Reasoning','Banking Awareness','GA'],reqs:["Any Bachelor's Degree with min. 60% marks",'Age: 21–30 years as per SBI norms','Indian Nationality mandatory','Computer knowledge required'],selection:['Preliminary Exam (Online CBT)','Main Exam (Online CBT)','Group Exercise + Personal Interview','Document Verification & Medical'],about:'SBI PO — India\'s most coveted banking exam. Officers manage branches and grow into senior leadership roles.'},
+  {id:19,type:'gov',cat:'Railway',title:'Junior Engineer (JE) — Signal',company:'Railway Recruitment Board',logo:'🚉',logoBg:'rgba(79,143,255,.1)',location:'All India',salary:'₹35,400–₹1,12,400',salPer:'per month',exp:'No exp needed',qual:'Diploma/B.Tech',vacancies:'7,951',lastDate:'May 20, 2026',posted:'Mar 15, 2026',tags:['gov','hot'],skills:['Electrical/Electronics','Signal Systems','Technical Drawing','Mathematics'],reqs:['3-year Diploma or B.E/B.Tech in Electrical, Electronics, or related field','Age: 18–36 years','Indian Nationality mandatory','Basic computer proficiency required'],selection:['CBT Stage 1 (General Awareness + Technical)','CBT Stage 2 (Technical — Signal Engineering)','Document Verification','Medical Examination'],about:'RRB JE Signal recruitment 2026 for 7,951 Junior Engineer posts across the railway network.'},
+  {id:20,type:'gov',cat:'Finance',title:'Grade B Officer — Finance',company:'Reserve Bank of India (RBI)',logo:'💰',logoBg:'rgba(245,158,11,.1)',location:'Mumbai / Pan India',salary:'₹55,200–₹1,01,500',salPer:'per month',exp:'No exp needed',qual:'Post Graduation',vacancies:'92',lastDate:'Apr 20, 2026',posted:'Mar 20, 2026',tags:['hot','gov'],skills:['Economics','Finance','Banking Regulation','Monetary Policy','Research Writing'],reqs:["Master's Degree in Economics/Finance/Commerce/Statistics with 55%+ marks",'Age: 21–30 years','PhD holders get 2-year age relaxation','Indian Nationality mandatory'],selection:['Phase I — Online Exam (MCQ Papers)','Phase II — Descriptive + Specialisation Papers','Phase III — Interview','Final Merit List'],about:'RBI Grade B — India\'s most prestigious central banking career with exceptional pay and benefits.'}
+];
+
+let activeCat='',activeFtag='',searchTerm='',locFilter='',typeFilter='';
+
+function renderJobs(){
+  const grid=document.getElementById('jgrid');
+  let list=[...JOBS];
+  if(activeCat)list=list.filter(j=>j.cat===activeCat);
+  if(typeFilter)list=list.filter(j=>j.type===typeFilter);
+  if(activeFtag==='gov')list=list.filter(j=>j.type==='gov');
+  else if(activeFtag==='pvt')list=list.filter(j=>j.type==='pvt');
+  else if(activeFtag==='new')list=list.filter(j=>j.tags.includes('new'));
+  else if(activeFtag==='hot')list=list.filter(j=>j.tags.includes('hot'));
+  else if(activeFtag==='remote')list=list.filter(j=>j.tags.includes('remote')||j.location.toLowerCase().includes('remote'));
+  else if(activeFtag==='fresher')list=list.filter(j=>j.tags.includes('fresher')||j.exp.toLowerCase().includes('no exp')||j.exp.toLowerCase().includes('fresher'));
+  else if(activeFtag==='closing')list=list.filter(j=>j.tags.includes('closing'));
+  if(searchTerm)list=list.filter(j=>j.title.toLowerCase().includes(searchTerm)||j.company.toLowerCase().includes(searchTerm)||j.cat.toLowerCase().includes(searchTerm)||j.skills.some(s=>s.toLowerCase().includes(searchTerm)));
+  if(locFilter&&locFilter!=='')list=list.filter(j=>j.location.toLowerCase().includes(locFilter.toLowerCase())||j.location.toLowerCase().includes('all india'));
+  document.getElementById('jcount').textContent=`Showing ${list.length} of ${JOBS.length} jobs`;
+  if(!list.length){grid.innerHTML=`<div class="empty-st"><div class="ei">🔍</div><h3>No jobs found</h3><p>Try different filters or clear your search</p></div>`;return;}
+  grid.innerHTML=list.map((j,i)=>{
+    const typeClass=j.type;
+    const tagHTML=j.tags.map(t=>{if(t==='hot')return'<span class="jtag jtag-hot">🔥 Hot</span>';if(t==='new')return'<span class="jtag jtag-new">🆕 New</span>';if(t==='remote')return'<span class="jtag jtag-rem">🌐 Remote</span>';if(t==='closing')return'<span class="jtag jtag-urg">⏰ Closing</span>';if(t==='fresher')return'<span class="jtag jtag-feat">🎓 Fresher</span>';if(t==='gov')return'<span class="jtag jtag-new">🏛️ Govt</span>';if(t==='pvt')return'<span class="jtag jtag-plain">🏢 Private</span>';return'';}).join('');
+    const skillTags=j.skills.slice(0,3).map(s=>`<span class="jtag jtag-plain">${s}</span>`).join('');
+    const jStr=JSON.stringify(j).replace(/"/g,'&quot;');
+    const typeBadge=j.type==='gov'?'<span class="jc-type-badge gov">🏛️ Government</span>':'<span class="jc-type-badge pvt">🏢 Private</span>';
+    return`<div class="jcard ${typeClass}" style="animation-delay:${i*.04}s" onclick="openModal(${jStr})">
+      <div class="jc-top">
+        <div class="jc-row1">
+          <div style="display:flex;gap:.7rem;align-items:center">
+            <div class="jc-logo" style="background:${j.logoBg}">${j.logo}</div>
+            <div><div class="jc-title">${j.title}</div><div class="jc-company"><b>${j.company}</b></div></div>
+          </div>${typeBadge}
+        </div>
+        <div class="jc-tags">${tagHTML}${skillTags}</div>
+      </div>
+      <div class="jc-mid">
+        <div class="igrid">
+          <div class="iitem"><span class="ii">📍</span><div><span class="il">Location</span><span class="iv">${j.location}</span></div></div>
+          <div class="iitem"><span class="ii">👤</span><div><span class="il">Experience</span><span class="iv">${j.exp}</span></div></div>
+          <div class="iitem"><span class="ii">🎓</span><div><span class="il">Qualification</span><span class="iv">${j.qual}</span></div></div>
+          <div class="iitem"><span class="ii">📌</span><div><span class="il">Vacancies</span><span class="iv">${j.vacancies} posts</span></div></div>
+        </div>
+      </div>
+      <div class="salary-row">
+        <div><div class="sal-amount">${j.salary}</div><div class="sal-period">${j.salPer}</div></div>
+        <div class="sal-exp">📅 ${j.posted}</div>
+      </div>
+      <div class="jc-foot">
+        <div class="jc-date">⏳ Last Date: <span class="${j.tags.includes('closing')?'dead':''}">${j.lastDate}</span></div>
+        <div class="jc-btns">
+          <button class="bk" onclick="event.stopPropagation();saveJob(this)" title="Save">🔖</button>
+          <button class="ba" onclick="event.stopPropagation();openModal(${jStr})">Apply →</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function setCat(el,val){document.querySelectorAll('.cpill').forEach(c=>c.classList.remove('act'));el.classList.add('act');activeCat=val;renderJobs();}
+function setFtag(el,val){document.querySelectorAll('.ftag').forEach(f=>f.classList.remove('on'));el.classList.add('on');activeFtag=val;typeFilter='';renderJobs();}
+function doSearch(){
+  searchTerm=document.getElementById('srch').value.toLowerCase().trim();
+  locFilter=document.getElementById('locF').value;
+  const tf=document.getElementById('typeF').value;
+  typeFilter=tf;
+  if(tf){activeFtag='';document.querySelectorAll('.ftag').forEach(f=>f.classList.remove('on'));}
+  renderJobs();
+  document.getElementById('jgrid').scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.getElementById('srch').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch();});
+
+function openFeatured(){openModal({logo:'🚀',logoBg:'rgba(255,107,0,.1)',title:'Senior Product Manager',company:'Razorpay',type:'pvt',location:'Bangalore · Hybrid',salary:'₹40–65 LPA',salPer:'per annum',exp:'5–9 yrs',qual:'Any Graduate',vacancies:'3',posted:'Apr 03, 2026',lastDate:'Apr 30, 2026',tags:['hot','pvt'],skills:['Product Strategy','Stakeholder Management','SQL','A/B Testing'],reqs:["5+ years of product management at a high-growth consumer tech company",'Proven ability to ship 0→1 products','Strong data orientation and comfort with analytics','Excellent communication and cross-functional leadership skills'],selection:['PM Case Study (Take-home)','Product Sense Interview','Analytical Round','Leadership & Culture Fit'],about:'Razorpay is looking for a Senior PM to own the Payment Links product. You\'ll define the roadmap, collaborate with design and engineering, and drive adoption across SMBs and enterprise clients.'});}
+
+function openModal(j){
+  // Prompt login if not authenticated
+  const u = getCurrentUser();
+  if (!u) {
+    openAuth('login');
+    showToast('🔒 Please log in to apply for jobs.');
+    return;
+  }
+
+  document.getElementById('mLogo').textContent=j.logo;
+  document.getElementById('mLogo').style.background=j.logoBg||'rgba(255,255,255,.05)';
+  document.getElementById('mTitle').textContent=j.title;
+  document.getElementById('mSub').textContent=j.company+' · '+j.location;
+  const typeBadge=j.type==='gov'?'<span class="jtag jtag-new">🏛️ Government</span>':'<span class="jtag jtag-plain">🏢 Private</span>';
+  document.getElementById('mBadges').innerHTML=typeBadge+j.tags.slice(0,3).map(t=>{if(t==='hot')return'<span class="jtag jtag-hot">🔥 Hot</span>';if(t==='new')return'<span class="jtag jtag-new">🆕 New</span>';if(t==='remote')return'<span class="jtag jtag-rem">🌐 Remote</span>';if(t==='fresher')return'<span class="jtag jtag-feat">🎓 Fresher</span>';if(t==='closing')return'<span class="jtag jtag-urg">⏰ Closing Soon</span>';return'';}).join('');
+  document.getElementById('mGrid').innerHTML=[{l:'💰 Salary',v:j.salary+' '+j.salPer},{l:'👤 Experience',v:j.exp},{l:'🎓 Qualification',v:j.qual},{l:'📍 Location',v:j.location},{l:'📌 Vacancies',v:j.vacancies+' posts'},{l:'📅 Last Date',v:j.lastDate}].map(d=>`<div class="mdb"><div class="ml">${d.l}</div><div class="mv">${d.v}</div></div>`).join('');
+  document.getElementById('mReqs').innerHTML=j.reqs.map(r=>`<li>${r}</li>`).join('');
+  document.getElementById('mSel').innerHTML=j.selection.map(s=>`<li>${s}</li>`).join('');
+  document.getElementById('mAbout').textContent=j.about||'';
+  document.getElementById('mForm').style.display='';
+  document.getElementById('mSuccess').style.display='none';
+  ['aName','aEmail','aMob','aCover'].forEach(id=>document.getElementById(id).value='');
+
+  // Pre-fill from user profile
+  if (u) {
+    document.getElementById('aName').value = (u.firstName + ' ' + (u.lastName||'')).trim();
+    document.getElementById('aEmail').value = u.email || '';
+    document.getElementById('aMob').value = u.mobile || '';
+  }
+
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function maybeClose(e){if(e.target===document.getElementById('overlay'))closeModal();}
+function closeModal(){document.getElementById('overlay').classList.remove('open');document.body.style.overflow='';}
+
+function submitApp(){
+  const name=document.getElementById('aName').value.trim();
+  const email=document.getElementById('aEmail').value.trim();
+  const mob=document.getElementById('aMob').value.trim();
+  if(!name||!email||!mob){alert('Please fill in Name, Email and Mobile.');return;}
+  const ref='WS'+Date.now().toString(36).toUpperCase().slice(-8);
+  document.getElementById('mRef').textContent='Application ID: '+ref;
+  document.getElementById('mForm').style.display='none';
+  document.getElementById('mSuccess').style.display='block';
+  showToast('✅ Application submitted successfully!');
+}
+
+function saveJob(btn){btn.textContent='⭐';btn.style.color='var(--amber)';btn.style.borderColor='var(--amber)';}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 4000);
+}
+
+renderJobs();
+</script>
+</body>
+</html>
